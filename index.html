@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Collage Maker</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Cropper.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    
+    <div class="main-layout">
+        <!-- Sidebar / Control Panel -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i>
+                <h1>Collage<span class="highlight">Pro</span></h1>
+            </div>
+
+            <div class="control-group">
+                <label class="label-title">Images</label>
+                <div class="upload-area" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <p>Drag & Drop or</p>
+                    <button id="uploadBtn" class="btn-upload">Browse Files</button>
+                    <input type="file" id="imageInput" multiple accept="image/*" hidden>
+                </div>
+                <div class="file-status" id="fileCount">0 photos selected</div>
+            </div>
+
+            <div class="control-group">
+                <label class="label-title">Canvas Size</label>
+                <div class="select-wrapper">
+                    <select id="ratioSelect">
+                        <option value="ratio-sq" selected>1:1 Square</option>
+                        <option value="ratio-43">4:3 Standard</option>
+                        <option value="ratio-169">16:9 Landscape</option>
+                        <option value="ratio-916">9:16 Story</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="label-title">Layout</label>
+                <div class="select-wrapper">
+                    <select id="layoutSelect">
+                        <option value="layout-auto">✨ Auto Grid</option>
+                        <option value="layout-2-cols">View 2 Columns</option>
+                        <option value="layout-3-cols">View 3 Columns</option>
+                        <option value="layout-4-cols">View 4 Columns</option>
+                        <option value="layout-mosaic">🎨 Mosaic Art</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="label-title">Background & Border</label>
+                <div class="style-controls">
+                    <div class="control-item">
+                        <span>Color</span>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="bgColorInput" value="#ffffff">
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <span>Size</span>
+                        <input type="range" id="borderSizeInput" min="0" max="20" value="5" class="slider">
+                    </div>
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <button id="downloadBtn" class="btn-download">
+                <i class="fa-solid fa-download"></i> Download PNG
+            </button>
+        </aside>
+
+        <!-- Main Canvas Area -->
+        <main class="canvas-area">
+            <div class="canvas-wrapper">
+                <div id="collageContainer" class="collage-container layout-auto">
+                    <div class="empty-state">
+                        <i class="fa-regular fa-images"></i>
+                        <p>Your creativity starts here</p>
+                        <span>Tap to add photos</span>
+                    </div>
+                </div>
+     <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Image</h3>
+                <button id="closeModal" class="btn-icon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="img-container">
+                    <img id="imageToEdit" src="">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEdit" class="btn-secondary">Cancel</button>
+                <button id="saveEdit" class="btn-primary">Done</button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

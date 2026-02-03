@@ -1,0 +1,599 @@
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --surface-color: #ffffff;
+    --bg-color: #f0f2f5;
+    --text-primary: #2d3748;
+    --text-secondary: #718096;
+    --border-radius: 16px;
+    --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --sidebar-width: 320px;
+    --accent-color: #764ba2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden; /* Prevent body scroll, let specific areas scroll */
+}
+
+.main-layout {
+    display: flex;
+    height: 100vh;
+    flex-direction: row;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--surface-color);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    box-shadow: 2px 0 20px rgba(0,0,0,0.05);
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+.brand h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.brand .highlight {
+    color: var(--accent-color);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.label-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-left: 5px;
+}
+
+/* Upload Area */
+.upload-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: var(--border-radius);
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: #fafbfc;
+}
+
+.upload-area:hover, .upload-area.dragover {
+    border-color: var(--accent-color);
+    background: rgba(118, 75, 162, 0.05);
+    transform: translateY(-2px);
+}
+
+.upload-area i {
+    font-size: 2rem;
+    color: #cbd5e0;
+    margin-bottom: 1rem;
+}
+
+.upload-area p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.btn-upload {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-upload:hover {
+    background: var(--accent-color);
+    color: white;
+}
+
+.file-status {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Select Dropdown */
+.select-wrapper {
+    position: relative;
+}
+
+select {
+    width: 100%;
+    appearance: none;
+    padding: 12px 15px;
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border 0.2s;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.arrow-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+/* Download Button */
+.btn-download {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4);
+}
+
+.btn-download:active {
+    transform: translateY(0);
+}
+
+/* Canvas Area */
+.canvas-area {
+    flex-grow: 1;
+    background-color: #e2e8f0;
+    background-image: radial-gradient(#cbd5e0 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center vertically on desktop */
+    padding: 40px;
+    overflow: auto;
+}
+
+.canvas-wrapper {
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    background: white;
+    padding: 10px; /* White border effect around the collage */
+    border-radius: 4px; 
+}
+
+.collage-container {
+    width: 100%; /* Fill the wrapper */
+    max-width: 800px; /* Max width for desktop */
+    margin: 0 auto;
+    background: #fff;
+    display: grid;
+    /* Spacing and Border logic controlled by JS or defaults */
+    gap: 5px; 
+    padding: 5px;
+    border: none; /* Clear debug borders */
+    transition: all 0.3s ease;
+    /* Aspect ratio height fix */
+    height: auto; 
+    overflow: hidden; /* Ensure content stays in box */
+}
+
+/* Style Controls in Sidebar */
+.style-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #f7fafc;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.control-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.color-picker-wrapper {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+}
+
+.color-picker-wrapper input[type="color"] {
+    width: 200%;
+    height: 200%;
+    transform: translate(-25%, -25%);
+    cursor: pointer;
+    border: none;
+    padding: 0;
+}
+
+.slider {
+    width: 100px;
+    height: 6px;
+    background: #cbd5e0;
+    border-radius: 3px;
+    appearance: none;
+    outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    cursor: pointer;
+}
+
+/* Force container to ignore child expansion and stick to ratio */
+.ratio-sq { aspect-ratio: 1 / 1; }
+.ratio-43 { aspect-ratio: 4 / 3; }
+.ratio-169 { aspect-ratio: 16 / 9; }
+.ratio-916 { aspect-ratio: 9 / 16; }
+
+/* Draggable Styles */
+.collage-item.dragging {
+    opacity: 0.5;
+    border: 2px dashed #000;
+}
+
+.collage-item.drag-over {
+    border: 2px solid var(--accent-color);
+}
+
+.collage-item {
+    position: relative;
+    overflow: hidden;
+    background: #f0f0f0;
+    transition: opacity 0.3s;
+    width: 100%;
+    height: 100%;
+    cursor: move; /* Indicate draggable */
+    user-select: none;
+    /* Fix for grid items expanding tracks */
+    min-width: 0;
+    min-height: 0;
+}
+
+.collage-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.collage-item:hover img {
+    transform: scale(1.05); /* Subtle zoom effect */
+}
+
+/* Empty State */
+.empty-state {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #a0aec0;
+    background: #f7fafc;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Layouts 
+   Note: We will control grid-template-rows via JS to fill the aspect ratio,
+   but we define columns here.
+*/
+.layout-auto {
+    /* JS will handle this based on image count */
+}
+
+.layout-2-cols {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.layout-3-cols {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.layout-4-cols {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Mosaic override */
+.layout-mosaic {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-flow: dense;
+    /* Mosaic fits better with fixed rows, but for aspect ratio fill, 
+       it's tricky. Let's try to keep it grid but flexible rows. */
+    grid-auto-rows: 1fr; 
+}
+
+.layout-mosaic .collage-item:nth-child(1),
+.layout-mosaic .collage-item:nth-child(8) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.layout-mosaic .collage-item:nth-child(4) {
+    grid-column: span 2;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.6); 
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 0;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #333;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #888;
+}
+
+.modal-body {
+    padding: 20px;
+    background: #f9f9f9;
+    flex-grow: 1;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+.img-container {
+    max-width: 100%;
+    max-height: 60vh;
+}
+
+.img-container img {
+    max-width: 100%;
+    display: block; /* Important for cropper */
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-secondary {
+    background: #edf2f7;
+    color: #4a5568;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Edit Overlay Buttons */
+.collage-item .overlay-btn {
+    position: absolute; 
+    top: 5px; 
+    right: 5px; 
+    background: rgba(0,0,0,0.6); 
+    color: white; 
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%; 
+    width: 28px; 
+    height: 28px; 
+    cursor: pointer; 
+    display: none;
+    z-index: 5;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    transition: background 0.2s;
+}
+
+.collage-item .overlay-btn:hover {
+    background: var(--accent-color);
+}
+
+.collage-item:hover .overlay-btn {
+    display: flex;
+}
+
+.collage-item .edit-btn {
+    right: 40px; /* Position to the left of delete btn */
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    body {
+        overflow: auto; /* Allow body scroll on mobile */
+        height: auto;
+    }
+
+    .main-layout {
+        flex-direction: column;
+        height: auto; 
+        min-height: 100vh;
+        overflow-y: visible; /* Let body handle scroll */
+    }
+
+    .sidebar {
+        width: 100%;
+        order: 2; /* Move controls below canvas on mobile */
+        padding: 1.5rem;
+        box-shadow: 0 -4px 10px rgba(0,0,0,0.05); /* Shadow showing it's a bottom sheet ish */
+        overflow: visible;
+        flex-shrink: 0;
+        height: auto;
+        /* Make controls grid-like on mobile for compactness */
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    /* Full width elements in sidebar grid */
+    .brand, .upload-area, #downloadBtn, .spacer {
+        grid-column: 1 / -1;
+    }
+
+    .brand {
+        justify-content: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .canvas-area {
+        order: 1; /* Canvas on top */
+        padding: 20px 10px;
+        min-height: 50vh; /* Take up half screen at least */
+        align-items: flex-start;
+        background: #e2e8f0; /* Keeping bg */
+    }
+
+    .collage-container {
+        width: 100%;
+        max-width: 100%; 
+    }
+
+    /* On mobile, always show edit buttons because hover doesn't exist */
+    .collage-item .overlay-btn {
+        display: flex;
+        opacity: 0.8; /* Slightly transparent */
+    }
+}
+
+/* Hide UI elements during capture */
+.collage-container.capturing .overlay-btn {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        grid-template-columns: 1fr; /* Stack everything on very small screens */
+    }
+    
+    .layout-2-cols, .layout-3-cols, .layout-4-cols, .layout-mosaic {
+        /* On small screens, keep columns if possible but maybe reduce gap? */
+        /* Actually user wants responsive, let's allow columns to scale down */
+    }
+}
